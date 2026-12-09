@@ -204,7 +204,10 @@ RPC endpoints are configured in [`rpc.json`](rpc.json).
 
 **Audit token metadata** runs Mondays at 08:23 UTC and can also be run manually
 from Actions or locally with `npm run audit:metadata`. The run summary reports
-repeated broken website responses, cross-host redirects, and missing symbols on
-standard token contracts. RPC failures, nonstandard contracts, and responses
-such as rate limits are listed as inconclusive. A run fails when it finds issues
-and leaves token data available for maintainer review.
+repeated broken website responses, cross-host redirects, missing contract
+accounts, and missing symbols or invalid assets in currency stats. When the RPC
+reports a missing `stat` table, the audit flags accounts without deployed code
+and contracts whose ABI has no `transfer` action. A missing `stat` table on a
+contract with `transfer`, currency stats outside the standard asset amount
+range, and RPC failures such as rate limits are inconclusive. A run fails when
+it finds issues and leaves token data available for maintainer review.
